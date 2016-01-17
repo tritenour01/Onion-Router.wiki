@@ -18,10 +18,11 @@ Message encryption in onion routing is based on public key cryptography. The cli
 
 ![](https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Onion_diagram.svg/875px-Onion_diagram.svg.png)
 
-##Connection Creation
-
-
 #Router
+The Router's main responsibilities are as follows: 
++ making their presence know by registering with the lookup server
++ Creating connection with other members of the network
++ routing message
 
-
+##Connection Creation
 #Lookup Server
