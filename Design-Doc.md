@@ -44,7 +44,7 @@ Message routing begins after a connection and session has been setup, now data c
 Fault tolerance for network and node failure will be implemented. when a connection between nodes is broken a reconnect will be attempted, but if unsuccessful the node will be seen as down and a tear down will begin. Tear down is a way of gracefully destroying all sessions and connections associated directly, or indirectly, with the failed node/link. Control message will be propagated through the network, resulting in the client eventually being notified of broken paths and possibly failed requests. Less extreme failure like failure to send a message between nodes or connection creation failure can also be handled in a similar manner.
 
 #Lookup Server
-The Purpose of the lookup server is to provide information about the network to clients so they can create paths for their messages. Two access intefaces will be implemented, HTTP for information requests and secure TCP for routers to register their presence. The server will feature a presence setup where routers that don't make their presence known within a time frame will be removed from the list of active nodes.
+The Purpose of the lookup server is to provide information about the network to clients so they can create paths for their messages. Two access interfaces will be implemented, HTTPS for information requests and secure TCP for routers to register their presence. The server will feature a presence setup where routers that don't make their presence known within a time frame will be removed from the list of active nodes.
 
 ##Presence Registration
 The high level overview is as follows:
