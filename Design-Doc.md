@@ -24,5 +24,13 @@ The Router's main responsibilities are as follows:
 + Creating connection with other members of the network
 + routing message
 
+##Key pairs
+The onion router makes use of three different public-private key pairs:
++ Identity: used to prove identity to the lookup service
++ Onion: used for message encryption, public key is given to the lookup service
++ Connection: used for securing connections between nodes in the network
+
 ##Connection Creation
+
+
 #Lookup Server
