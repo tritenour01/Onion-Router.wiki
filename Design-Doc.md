@@ -1,1 +1,25 @@
-This is the design doc
+#Overview
+
+The purpose of this system is to implement an onion router for HTTP requests. The system will consist of the following components: client, router, and lookup server.
+
+High level system overview:
+
+![](http://images.vice.com/motherboard/content-images/contentimage/17007/1416358511219947.png)
+
+#Client
+A command line application for sending HTTP requests to the onion router network. The algorithm used by the client for each request is as follows:
+
+1. Generate a path through the network using information gathered from the lookup server. The path must contain at least three unique nodes in the network to ensure that no node knows the complete path.
+2. Encrypt the message using the the public key of each node in the network (all provided by the lookup server).
+3. Create a connection to the first node in the path, if non exists, and send the encrypted message.
+
+##Message encryption
+Message encryption in onion routing is based on public key cryptography. The client receives each router's public key when requesting router locations from the lookup server. Assuming that the client chooses the path A-B-C in the network, the message will be encrypted with each node's public key in the reverse order of the path. The resulting encrypted data is called the 'onion' and each router in the path will 'peel' a layer off, using their private key, so the final node can send the message.
+
+##Connection Creation
+
+
+#Router
+
+
+#Lookup Server
