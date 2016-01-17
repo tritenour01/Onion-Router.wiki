@@ -48,7 +48,20 @@ The Purpose of the lookup server is to provide information about the network to 
 
 ##Presence Registration
 The high level overview is as follows:
+
 1. Create a secure TLS TCP connection
 2. Send server information consisting of network location and public keys
 3. prove identity
+4. Acknowledge failure/completion and destroy connection 
 
+###Data Sent
+The data sent to the lookup server consists of the server's
++ ip/url
++ port
++ Identification public key
++ Onion public key
+
+Every identification public key, ip/port pair, and onion public key known to the server must be unique, so every server can only have one router. The full list of data above only needs to be sent when the server doesn't already have it, usually on initial registration or after an down time. During periodic registration the only required data is the identification public key.
+
+###Proving Identity
+To protect the integrity of the data stored in the server data received from a router isn't blindly trusted. If identity wasn't checked anyone could poison the server by changing a server's location, or replace a public key will junk; therefore, certain validation measures must be taken to protect the data. Once a connection is created the router will send data over the connection, then a signature challenge will be performed. A signature challenge is where the server chooses a large random number and sends it to the router, the router then signs the number with it's private key (basically encrypt with private key) and the signed number back over the connection. Once the server receives the signed number it will verify the signature by decrypting using the router's public key and verifying the number is unchanged. The purpose of this challenge is to prove that the router owns the private key associated with the pubic key, thus proving the router's identity.
