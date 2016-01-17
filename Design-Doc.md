@@ -16,6 +16,8 @@ A command line application for sending HTTP requests to the onion router network
 ##Message encryption
 Message encryption in onion routing is based on public key cryptography. The client receives each router's public key when requesting router locations from the lookup server. Assuming that the client chooses the path A-B-C in the network, the message will be encrypted with each node's public key in the reverse order of the path. The resulting encrypted data is called the 'onion' and each router in the path will 'peel' a layer off, using their private key, so the final node can send the message.
 
+![](https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Onion_diagram.svg/875px-Onion_diagram.svg.png)
+
 ##Connection Creation
 
 
