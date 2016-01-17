@@ -13,6 +13,8 @@ A command line application for sending HTTP requests to the onion router network
 2. Encrypt the message using the the public key of each node in the network (all provided by the lookup server).
 3. Create a connection to the first node in the path, if non exists, and send the encrypted message.
 
+The client has a single public-private key pair that is used for TLS connections to nodes in the network.
+
 ##Message encryption
 Message encryption in onion routing is based on public key cryptography. The client receives each router's public key when requesting router locations from the lookup server. Assuming that the client chooses the path A-B-C in the network, the message will be encrypted with each node's public key in the reverse order of the path. The resulting encrypted data is called the 'onion' and each router in the path will 'peel' a layer off, using their private key, so the final node can send the message.
 
@@ -24,13 +26,21 @@ The Router's main responsibilities are as follows:
 + Creating connection with other members of the network
 + routing message
 
+The router is responsible for registering with the lookup server at startup and periodically after that. If no interaction with the lookup server is made after the initial registration the node will be seen as being down and removed from the lookup server's data.
+
 ##Key pairs
 The onion router makes use of three different public-private key pairs:
 + Identity: used to prove identity to the lookup service
 + Onion: used for message encryption, public key is given to the lookup service
 + Connection: used for securing connections between nodes in the network
 
-##Connection Creation
+##Connection Setup
+Connection setup begins with creating a TLS protected TCP connection between the machines; however, if a connection already exists then multiplexing can be done over the existing connection. A assuming node A is connection to B, A sends a create message to B and B will create a session and return the session ID to A. Sessions are used to allow connection multiplexing for multiple requests so requests can use the same path through the network, improving efficiency. Each router internally has a session store that associates incoming and outgoing connection, as well as the sessions associated to those connections.
 
+##Message Routing
+Message routing begins after a connection and session has been setup, now data can be moved between nodes. There as two cases for routing depending on where the message is received from. Messages from an inbound connection (from the client) are decrypted using the node's onion private key. Once decrypted the message will have the location of the next hop in the network, the router will pass the message to the next node, possibly creating a connection in the process; however, if after decrypting the message is for the destination server then the node will perform the HTTP request. Messages from an outbound connection (response to the client) are encrypted/signed with the onion private key; however, encryption with the private key can be decrypted by anyone so a hash may be taken of the data for data validation by the client. Once encrypted the message is passed along to the inbound connection associated to the current session. When the data gets to the client the data is decrypted using the onion public key for all nodes in the path, then data validation is performed.
+
+##Fault Tolerance
+Fault tolerance for disconnects between nodes and node failure will be implemented.
 
 #Lookup Server
