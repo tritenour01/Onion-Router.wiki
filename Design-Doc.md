@@ -47,3 +47,8 @@ Fault tolerance for network and node failure will be implemented. when a connect
 The Purpose of the lookup server is to provide information about the network to clients so they can create paths for their messages. Two access intefaces will be implemented, HTTP for information requests and secure TCP for routers to register their presence. The server will feature a presence setup where routers that don't make their presence known within a time frame will be removed from the list of active nodes.
 
 ##Presence Registration
+The high level overview is as follows:
+1. Create a secure TLS TCP connection
+2. Send server information consisting of network location and public keys
+3. prove identity
+
