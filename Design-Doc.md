@@ -1,6 +1,9 @@
 #Overview
 
-The purpose of this system is to implement an onion router for HTTP requests. The system will consist of the following components: client, router, and lookup server.
+The purpose of this system is to implement an onion router for HTTP requests. The system will consist of the following components: 
++ client
++ router
++ lookup server.
 
 High level system overview:
 
