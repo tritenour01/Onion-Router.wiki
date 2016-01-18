@@ -65,3 +65,15 @@ Every identification public key, ip/port pair, and onion public key known to the
 
 ###Proving Identity
 To protect the integrity of the data stored in the server data received from a router isn't blindly trusted. If identity wasn't checked anyone could poison the server by changing a server's location, or replace a public key will junk; therefore, certain validation measures must be taken to protect the data. Once a connection is created the router will send data over the connection, then a signature challenge will be performed. A signature challenge is where the server chooses a large random number and sends it to the router, the router then signs the number with it's private key (basically encrypt with private key) and the signed number back over the connection. Once the server receives the signed number it will verify the signature by decrypting using the router's public key and verifying the number is unchanged. The purpose of this challenge is to prove that the router owns the private key associated with the pubic key, thus proving the router's identity.
+
+#Design Justification
+My design features the core encryption and anonymity features of an onion router. while a large onion router like TOR is very complicated and rich with the security features needed on the open web, my design lacks many of those details due to time allowed and my cryptography knowledge. The client, for simplicity, only supports HTTP requests and is command line based, removing the development time needed to create a GUI application. The router still supports message encryption and encryption between nodes, however, there is only one node type instead of having a distinction between entry/exit nodes and regular nodes. Only having one node type brings in the problem of exit nodes seeing plain text messages. The lookup server is the biggest point of failure in the network, since without them the client knows nothing. My justification for a centralized lookup server is that another solution would introduce many complexities that would be hard to handle in the given time. Moving the lookup server from a central location to part of the network has been dome by TOR after attacks (with the goal of taking down the network) on their central services. although the lookup server does have a number of security features that protect it from malicious requests and impersonation.
+
+##Literature/Webpages Reviewed
+http://www.onion-router.net/Publications/CACM-1999.pdf
+
+http://ntrg.cs.tcd.ie/undergrad/4ba2.05/group10/
+
+https://gitweb.torproject.org/torspec.git/tree/tor-spec.txt
+
+https://svn.torproject.org/svn/projects/design-paper/tor-design.html
