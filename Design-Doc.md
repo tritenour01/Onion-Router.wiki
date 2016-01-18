@@ -25,9 +25,9 @@ Message encryption in onion routing is based on public key cryptography. The cli
 
 #Router
 The Router's main responsibilities are as follows: 
-+ making their presence know by registering with the lookup server
++ Making their presence know by registering with the lookup server
 + Creating connection with other members of the network
-+ routing message
++ Routing message
 
 The router is responsible for registering with the lookup server at startup and periodically after that. If no interaction with the lookup server is made after the initial registration the node will be seen as being down and removed from the lookup server's data.
 
@@ -44,7 +44,7 @@ Connection setup begins with creating a TLS protected TCP connection between the
 Message routing begins after a connection and session has been setup, now data can be moved between nodes. There as two cases for routing depending on where the message is received from. Messages from an inbound connection (from the client) are decrypted using the node's onion private key. Once decrypted the message will have the location of the next hop in the network, the router will pass the message to the next node, possibly creating a connection in the process; however, if after decrypting the message is for the destination server then the node will perform the HTTP request. Messages from an outbound connection (response to the client) are encrypted/signed with the onion private key; however, encryption with the private key can be decrypted by anyone so a hash may be taken of the data for data validation by the client. Once encrypted the message is passed along to the inbound connection associated to the current session. When the data gets to the client the data is decrypted using the onion public key for all nodes in the path, then data validation is performed.
 
 ##Fault Tolerance
-Fault tolerance for network and node failure will be implemented. when a connection between nodes is broken a reconnect will be attempted, but if unsuccessful the node will be seen as down and a tear down will begin. Tear down is a way of gracefully destroying all sessions and connections associated directly, or indirectly, with the failed node/link. Control message will be propagated through the network, resulting in the client eventually being notified of broken paths and possibly failed requests. Less extreme failure like failure to send a message between nodes or connection creation failure can also be handled in a similar manner.
+Fault tolerance for network and node failure will be implemented. When a connection between nodes is broken a reconnect will be attempted, but if unsuccessful the node will be seen as down and a tear down will begin. Tear down is a way of gracefully destroying all sessions and connections associated directly, or indirectly, with the failed node/link. Control message will be propagated through the network, resulting in the client eventually being notified of broken paths and possibly failed requests. Less extreme failure like failure to send a message between nodes or connection creation failure can also be handled in a similar manner.
 
 #Lookup Server
 The Purpose of the lookup server is to provide information about the network to clients so they can create paths for their messages. Two access interfaces will be implemented, HTTPS for information requests and secure TCP for routers to register their presence. The server will feature a presence setup where routers that don't make their presence known within a time frame will be removed from the list of active nodes.
@@ -54,7 +54,7 @@ The high level overview is as follows:
 
 1. Create a secure TLS TCP connection
 2. Send server information consisting of network location and public keys
-3. prove identity
+3. Prove identity
 4. Acknowledge failure/completion and destroy connection 
 
 ###Data Sent
@@ -70,7 +70,7 @@ Every identification public key, ip/port pair, and onion public key known to the
 To protect the integrity of the data stored in the server data received from a router isn't blindly trusted. If identity wasn't checked anyone could poison the server by changing a server's location, or replace a public key will junk; therefore, certain validation measures must be taken to protect the data. Once a connection is created the router will send data over the connection, then a signature challenge will be performed. A signature challenge is where the server chooses a large random number and sends it to the router, the router then signs the number with it's private key (basically encrypt with private key) and the signed number is sent back to the server. Once the server receives the signed number it will verify the signature by decrypting using the router's public key and verifying the number is unchanged. The purpose of this challenge is to prove that the router owns the private key associated with the pubic key, thus proving the router's identity.
 
 #Design Justification
-My design features the core encryption and anonymity features of an onion router. while a large onion router like TOR is very complicated and rich with the security features needed on the open web, my design lacks many of those details due to time allowed and my cryptography knowledge. The client, for simplicity, only supports HTTP requests and is command line based, removing the development time needed to create a GUI application. The router still supports message encryption and encryption between nodes, however, there is only one node type instead of having a distinction between entry/exit nodes and regular nodes. Only having one node type brings in the problem of exit nodes seeing plain text messages. The lookup server is the biggest point of failure in the network, since without them the client knows nothing. My justification for a centralized lookup server is that another solution would introduce many complexities that would be hard to handle in the given time. Moving the lookup server from a central location to part of the network has been done by TOR after attacks (with the goal of taking down the network) on their central services. although the lookup server does have a number of security features that protect it from malicious requests and impersonation.
+My design features the core encryption and anonymity features of an onion router. While a large onion router like TOR is very complicated and rich with the security features needed on the open web, my design lacks many of those details due to time allowed and my cryptography knowledge. The client, for simplicity, only supports HTTP requests and is command line based, removing the development time needed to create a GUI application. The router still supports message encryption and encryption between nodes, however, there is only one node type instead of having a distinction between entry/exit nodes and regular nodes. Only having one node type brings in the problem of exit nodes seeing plain text messages. The lookup server is the biggest point of failure in the network, since without them the client knows nothing. My justification for a centralized lookup server is that another solution would introduce many complexities that would be hard to handle in the given time. Moving the lookup server from a central location to part of the network has been done by TOR after attacks (with the goal of taking down the network) on their central services. Although the lookup server does have a number of security features that protect it from malicious requests and impersonation.
 
 ##Literature/Webpages Reviewed
 http://www.onion-router.net/Publications/CACM-1999.pdf
