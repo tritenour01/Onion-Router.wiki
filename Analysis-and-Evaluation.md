@@ -14,4 +14,9 @@ A single lookup server and six routers, all running on my laptop, compose the sy
 | 200           | 164           | 34720ms     | 163488ms    | 127091ms       | 119918ms        |
 
 ##Observations
-Due to the test being run on my laptop the processing power of each router was loser than if they were each run on a separate machine. The The main results from this test are how slow the encryption is and the system starts breaking at around 100 simultaneous requests. The encryption would be much faster if the payload wasn't so large, the entire google.com webpage. As for the requests being lost, I am unsure why it is occurring and further investigation would be required.
+Due to the test being run on my laptop the processing power of each router was loser than if they were each run on a separate machine; however, network latency and failure would also be a factor. The The main results from this test are how slow the encryption is and the system starts breaking at around 100 simultaneous requests. The encryption would be much faster if the payload wasn't so large, the entire google.com webpage. As for the requests being lost, I am unsure why it is occurring and further investigation would be required.
+
+#Design analysis
+
+##Comparison to Original Design
+The features circuit tear down and connection encryption didn't make it into the final implementation. Circuit tear down didn't make it because of time and it seemed to be an addition instead of necessity. The connection encryption didn't make it because I had issues implementing it and it isn't needed for a basic system like this. Another area where implementation varies from design is packet structure, in the design the packets are nested, but this didn't play nice with my routing. in the implementation the packet consists of a command, sessionID, and payload, the sessionID is altered during routing with the ID associated with the next node, and payload is encrypted/encrypted during routing. 
