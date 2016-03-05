@@ -13,4 +13,5 @@ A single lookup server and six routers, all running on my laptop, compose the sy
 | 100           | 99            | 39558ms     | 99183ms     | 80226ms        | 77033ms         |
 | 200           | 164           | 34720ms     | 163488ms    | 127091ms       | 119918ms        |
 
-##Observation
+##Observations
+Due to the test being run on my laptop the processing power of each router was loser than if they were each run on a separate machine. The The main results from this test are how slow the encryption is and the system starts breaking at around 100 simultaneous requests. The encryption would be much faster if the payload wasn't so large, the entire google.com webpage. As for the requests being lost, I am unsure why it is occurring and further investigation would be required.
