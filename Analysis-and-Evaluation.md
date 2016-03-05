@@ -1,6 +1,7 @@
 # System performance test
 
 ##Setup and Process
+A single lookup server and six routers, all running on my laptop, compose the system that the requests were run against. I chose to run the system on my laptop to save time and because I wasn't interested in the effects of latency on the system. I created a script that creates many requests for the system, all directed at the url "http://www.google.com", and with a path length of three. The script outputs data about the completed requests' latency.
 
 ## Raw Results
 
