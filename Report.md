@@ -82,11 +82,10 @@ To protect the integrity of the data stored in the server data received from a r
 My design features the core encryption and anonymity features of an onion router. While a large onion router like TOR is very complicated and rich with the security features needed on the open web, my design lacks many of those details due to time allowed and my cryptography knowledge. The client, for simplicity, only supports HTTP requests and is command line based, removing the development time needed to create a GUI application. The router still supports message encryption and encryption between nodes, however, there is only one node type instead of having a distinction between entry/exit nodes and regular nodes. Only having one node type brings in the problem of exit nodes seeing plain text messages. The lookup server is the biggest point of failure in the network, since without them the client knows nothing. My justification for a centralized lookup server is that another solution would introduce many complexities that would be hard to handle in the given time. Moving the lookup server from a central location to part of the network has been done by TOR after attacks (with the goal of taking down the network) on their central services. Although the lookup server does have a number of security features that protect it from malicious requests and impersonation.
 
 #Implementation
-
+The system was implemented completely in Java without the use of external libraries. The implementation does vary slightly from the original design, I will discuss all the major differences in the design analysis section. It is easily deployable, requiring minimal configuration using a properties file and the creation of RSA keys. The Maven build system was used for the four projects that make up the system, lookup, client, router, and shared.
 
 #Evaluation
 ##System performance test
-
 ###Setup and Process
 A single lookup server and six routers, all running on my laptop, compose the system that the requests were run against. I created a script that runs many requests on the system, all directed at the url "http://www.google.com", and with a path length of three. The script outputs data about the completed requests latency.
 
@@ -105,13 +104,13 @@ Due to the test being run on my laptop the processing power of each router was l
 
 ##Design analysis
 
-##Comparison to Original Design
+###Comparison to Original Design
 The features circuit tear down and connection encryption didn't make it into the final implementation. Circuit tear down didn't make it because of time and it seemed to be an addition instead of necessity. The connection encryption didn't make it because I had issues implementing it and it isn't needed for a basic system like this. Another area where implementation differs is the concept of setting up the path through the network (including creating connection and sessions) before sending the data. In the design, the connection and session were created in a lazy manner, but in the implementation a more active approach is used. Due to the changes to path creation, the packet structure also changed, in the design the packets are nested, but the packets no longer need to know the next ip/port, so the next session id can be used. in the implementation the packet consists of a command, sessionID, and payload, the sessionID is altered during routing with the ID associated with the next node, and payload is encrypted/decrypted during routing. 
 
 ###Design Pros
 The mesh nature of the system, with the exception of the lookup server, means that it can scale to a large number of nodes with ease, and given more development work, can handle failure. The routers are very simple and only handle making their presence known to the server, storing the routing/session data, and processing packets. making the router easily extensible for new protocol features and implementing fault tolerance features. The part of the design of onion routers that works for anonymity networks is the need-to-know basis that the routers have. The router only only knows the previous and next step for each path in the network, resulting in the client being much more complex than the router. the client manages all parts of the request process by making many asynchronous requests into the network.
 
-#Design Issues/Future Work
+###Design Cons/Future Work
 The main issue with my design is the lookup server being a single point of failure for the entire network, since, without it the client is rendered useless. Two possible changes that remove this issue are redundant servers and making routers manage network state. redundant servers is definitely the easier design, with the only issue being consistency between servers. multiple lookup servers would mean that routers would need to register with multiple servers, but if the number of lookup servers get very large or the servers frequently move, the routers may need frequent reconfiguring. The option of moving the network state management to the routers is significantly more complex because of consistency issues and network bootstrapping. Consistency can be solved by implementing a protocol for propagating changes though the network, an eventual consistency solution. Network bootstrapping for the client and routers is a bigger issue because of the anonymity implications, one solution is to have major nodes in the network that act as the bootstrap nodes. The anonymity implication of the in-network approach is the client's request for network data being used as a way of identifying clients. Initial contact between the client and the network could be done by the trusted bootstrap nodes and later network state requests could be done through the network for anonymity.
 
 #References
