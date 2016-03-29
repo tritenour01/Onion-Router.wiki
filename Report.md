@@ -1,1 +1,2 @@
-k
+#The Problem
+In the recent years internet privacy has become a much bigger issue, causing anonymity systems such as VPN and TOR to become more popular. While anonymity systems don't provide perfect protection of your data, which is why HTTPS is recommended, they provide at least one layer of anonymity between you and the destination. This layer of anonymity means that the destination server doesn't know know who the source is, but the intermediate server does, which is why the best anonymity systems are large networks of servers. A large network means many layers of anonymity and each server should have a hard time distinguishing between a source and intermediate participant in the network.
