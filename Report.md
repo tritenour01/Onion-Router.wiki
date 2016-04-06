@@ -9,16 +9,18 @@ The original design document can be found here: [https://github.com/tritenour01/
 
 ##Discussion
 The areas that I would work on my design if given more time are:
-*Security
-*Protocol Between Nodes
-*Points of Failure
-*Multiple Protocols
+* Security
+* Protocol Between Nodes
+* Points of Failure
+* Multiple Protocols
 
 ###Security
 The lack of security features in my design, other than some very basic and easily breakable features, is mainly due to my lack of knowledge and experience in this area. The major flaws are routers proving identity to each other on connection creation and protection against router input and output analysis, such as timing attacks. The router identity problem can be solved by using a challenge similar to how the one used for the lookup server, the main issue being if the router is an 
 impostor damage can be done to the network and data integrity. attacks like timing attacks are one of the major attacks against a network like this, when a packet enters then immediately exits the packet can be tracked from source to destination, nullifying all anonymity efforts. This attack is especially dangerous when the packets are not of uniform size, like in my system. A common solution to this problem is ensuring every packet is the same size and randomizing sending responses after receiving a packet, that way the input and output cannot be directly mapped to each other. 
 
 ###Protocol Between Nodes
+The protocol used for router-lookup and client/router-router communication wasn't included in my design, as a result I didn't consider it until implementation. Having this information properly documented before starting development would have made to the implementation process far easier by reducing the unknowns. The lack of documentation in this area means that the source code is ultimately the documentation and finding information or changing the protocol won't be as easy.
+ 
 ###Points of Failure
 
 #Implementation
