@@ -22,6 +22,10 @@ impostor damage can be done to the network and data integrity. attacks like timi
 The protocol used for router-lookup and client/router-router communication wasn't included in my design, as a result I didn't consider it until implementation. Having this information properly documented before starting development would have made to the implementation process far easier by reducing the unknowns. The lack of documentation in this area means that the source code is ultimately the documentation and finding information or changing the protocol won't be as easy.
  
 ###Points of Failure
+A major issue with my design, which I discuss in evaluation document, is the existence of single points of failure which are a death wish for a distributed system. This is mainly because of the simplicity of my design resulting from the time allows for the project. If given more time I would address this major issue.
+
+###Multiple Protocols
+My design specifically targets the HTTP protocol to keep everything simple, but this doesn't work in the real world since most sites use https. any major anonymity system should implement more general tcp handling which would allow for all protocols built on top of tcp and custom protocols created by the user.
 
 #Implementation
 The system was implemented completely in Java without the use of external libraries. The implementation does vary slightly from the original design, I will discuss all the major differences in the design analysis section. It is easily deployable, requiring minimal configuration using a properties file and the creation of RSA keys. The Maven build system was used for the four projects that make up the system, lookup, client, router, and shared.
