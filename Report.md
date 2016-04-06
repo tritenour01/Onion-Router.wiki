@@ -31,6 +31,7 @@ My design specifically targets the HTTP protocol to keep everything simple, but 
 The system was implemented completely in Java without the use of external libraries. The implementation does vary slightly from the original design, I will discuss all the major differences in the design analysis section. It is easily deployable, requiring minimal configuration using a properties file and the creation of RSA keys. The Maven build system was used for the four projects that make up the system, lookup, client, router, and shared.
 
 ##Discussion
+The reason I used Java was to gain experience with the language and because I know it has a large base of reliable libraries for implementing a network based application. If I was to seriously consider other languages I would lean towards nodeJS, which I have some experience with, also GO and python. NodeJS and GO are known for being good for network based applications, but NodeJS runs on a single thread so expensive operations like encryption are an issue. regardless of language the deployability and configurability must be retained to allow for a large number of nodes to be created with ease.
 
 #Evaluation
 The document containing my evaluation and analysis of the system's performance and implementation is located here: [https://github.com/tritenour01/Onion-Router/wiki/Analysis-and-Evaluation](https://github.com/tritenour01/Onion-Router/wiki/Analysis-and-Evaluation)
