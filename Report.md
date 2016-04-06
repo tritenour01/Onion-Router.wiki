@@ -37,6 +37,7 @@ The reason I used Java was to gain experience with the language and because I kn
 The document containing my evaluation and analysis of the system's performance and implementation is located here: [https://github.com/tritenour01/Onion-Router/wiki/Analysis-and-Evaluation](https://github.com/tritenour01/Onion-Router/wiki/Analysis-and-Evaluation)
 
 ##Discussion
+For my performance testing I was somewhat lazy by running all routers on my laptop instead of running them on a platform like AWS. Since then I have gained experience with AWS and if I did it again I would definitely try to automate the deployment and run the test on a larger scale in the cloud. The test wasn't as accurate because of the cpu bottleneck on my laptop and a potential bug that caused requests to fail sporadically. The Evaluation was still a good way to show just how slow the encryption/decryption step really is and how it performs in a limited environment.
 
 #References
 http://www.onion-router.net/Publications/CACM-1999.pdf
