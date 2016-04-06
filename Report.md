@@ -12,16 +12,24 @@ The areas that I would work on my design if given more time are:
 *Security
 *Protocol Between Nodes
 *Points of Failure
+*Multiple Protocols
 
 ###Security
+The lack of security features in my design, other than some very basic and easily breakable features, is mainly due to my lack of knowledge and experience in this area. The major flaws are routers proving identity to each other on connection creation and protection against router input and output analysis, such as timing attacks. The router identity problem can be solved by using a challenge similar to how the one used for the lookup server, the main issue being if the router is an 
+impostor damage can be done to the network and data integrity. attacks like timing attacks are one of the major attacks against a network like this, when a packet enters then immediately exits the packet can be tracked from source to destination, nullifying all anonymity efforts. This attack is especially dangerous when the packets are not of uniform size, like in my system. A common solution to this problem is ensuring every packet is the same size and randomizing sending responses after receiving a packet, that way the input and output cannot be directly mapped to each other. 
+
 ###Protocol Between Nodes
 ###Points of Failure
 
 #Implementation
 The system was implemented completely in Java without the use of external libraries. The implementation does vary slightly from the original design, I will discuss all the major differences in the design analysis section. It is easily deployable, requiring minimal configuration using a properties file and the creation of RSA keys. The Maven build system was used for the four projects that make up the system, lookup, client, router, and shared.
 
+##Discussion
+
 #Evaluation
 The document containing my evaluation and analysis of the system's performance and implementation is located here: [https://github.com/tritenour01/Onion-Router/wiki/Analysis-and-Evaluation](https://github.com/tritenour01/Onion-Router/wiki/Analysis-and-Evaluation)
+
+##Discussion
 
 #References
 http://www.onion-router.net/Publications/CACM-1999.pdf
