@@ -4,10 +4,9 @@ In the recent years internet privacy has become a much bigger issue, causing ano
 #Related Work
 Years of research and implementation has been done in the area of anonymity networks, you can find the documents I consulted while designing my system in the references. The most well known network today is TOR (The Onion Router), it was originally researched and developed by branches of the US government for protecting their communication over the internet. TOR doesn't make any guarantee of perfect anonymity, but it is more than enough for the average user who isn't hyper paranoid. The general idea of onion routing, used by TOR, is a design that is based on using multiple proxy servers for each request; however, services known as VPN provide a single layer of anonymity, basically a hosted proxy service, which is perfect for the every day user.
 
-#Design
+#Design / Implementation
 The original design document can be found here: [https://github.com/tritenour01/Onion-Router/wiki/Design-Doc](https://github.com/tritenour01/Onion-Router/wiki/Design-Doc)
 
-#Implementation
 The system was implemented completely in Java without the use of external libraries. The implementation does vary slightly from the original design, I will discuss all the major differences in the design analysis section. It is easily deployable, requiring minimal configuration using a properties file and the creation of RSA keys. The Maven build system was used for the four projects that make up the system, lookup, client, router, and shared.
 
 #Evaluation
